@@ -1,0 +1,148 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue!60!black
+}
+
+\setlist[itemize]{topsep=2pt, itemsep=2pt}
+\setlist[enumerate]{topsep=2pt, itemsep=2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Specifications --- Harsh driving detection}
+\fancyhead[R]{Version 0.2}
+\fancyfoot[C]{\thepage}
+
+\newcommand{\rf}[1]{\textbf{#1}}
+
+\title{\textbf{Software Specification}\\[0.3em]
+  \large Android application for harsh driving qualification}
+\author{Kylian Drif}
+\date{December 22, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Version & 0.1 \\
+Status & Personal POC \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------
+\section{Objective}
+
+An Android application that uses only the phone's sensors (accelerometer, gyroscope, GPS) to produce, a harsh driving score and a textual explanation of that score.
+
+
+% ------------------------------------------------------------
+\section{Scope}
+
+\subsection{Included}
+\begin{itemize}
+  \item Sensor recording during a trip.
+  \item Detection of harsh braking, harsh acceleration and sharp cornering.
+  \item A per-trip score on a scale common to all trips.
+  \item A textual explanation of the score, built from several parameters.
+  \item Recording of support anomalies and the ability to delete a time interval.
+  \item Local storage only.
+\end{itemize}
+
+\subsection{Excluded}
+\begin{itemize}
+  \item Comparison with the real speed limit.
+  \item Maps and graphical visualizations.
+  \item Overall reports over several weeks or months and personnalized adaptation.
+  \item Synchronization, user accounts, server.
+  \item iOS handeling.
+  \item Validation against ground truth.
+  \item Detection of potholes and speed bumps.
+  \item Detection of driver distraction.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{User and usage}
+
+\textbf{Single user}: the driver using their own phone, Android only.
+
+\subsection{Main workflow}
+\begin{enumerate}
+  \item The driver places or mounts the phone and starts recording.
+  \item The driver drives. No interaction is required.
+  \item When stopped, the application computes the score and displays the trip summary.
+  \item The driver can review the detected events and the explanatory text.
+  \item The driver can delete an interval where the phone slipped or moved, and the score is recalculated.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\section{Functional requirements}
+The application will be built in Kotlin.\\
+The project will be assisted by Claude.
+
+\subsection{Event detection}
+
+Each event is recorded with its timestamp, position, measured value, applied threshold and speed at the time of the event.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+\toprule
+Event & Indicator & Initial threshold \\
+\midrule
+Harsh braking & Longitudinal deceleration & $< -3\,\mathrm{m/s^2}$ \\
+Harsh acceleration & Longitudinal acceleration & $> +3\,\mathrm{m/s^2}$ \\
+Sharp cornering & Lateral acceleration & $> 3\,\mathrm{m/s^2}$ \\
+... & ... & ...\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The thresholds are starting values, adjusted through personal tests (see section~\ref{sec:points}).
+
+\subsection{Score}
+% -- TODO --
+
+\subsection{Textual explanation}
+% -- TODO --
+
+\subsection{Data}
+% -- TODO --
+
+% ------------------------------------------------------------
+\section{Non-functional requirements}
+\subsection{Performance and battery}
+
+
+\subsection{Platform}
+% -- TODO --
+
+\subsection{Privacy}
+% -- TODO --
+
+% ------------------------------------------------------------
+\section{Acceptance criteria}
+
+Without ground truth, validation relies on personal testing.
+
+
+\end{document}
