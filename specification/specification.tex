@@ -1,0 +1,239 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\graphicspath{{./src/}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue!60!black
+}
+
+\setlist[itemize]{topsep=2pt, itemsep=2pt}
+\setlist[enumerate]{topsep=2pt, itemsep=2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Specifications --- Harsh driving detection}
+\fancyhead[R]{Version 0.3}
+\fancyfoot[C]{\thepage}
+
+% Reference image cell: image if present, placeholder otherwise
+\newcommand{\inspimg}[3]{%
+  \begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \IfFileExists{src/#1}{%
+      \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{#1}%
+    }{%
+      \fbox{\parbox[c][4.5cm][c]{\linewidth}{\centering\scriptsize Missing: src/#1}}%
+    }\\[2pt]
+    {\scriptsize #2}\\
+    {\tiny\textit{Source: #3}}
+  \end{minipage}%
+}
+
+\title{\textbf{Software Specification}\\[0.3em]
+  \large Android application for harsh driving qualification}
+\author{Kylian Drif}
+\date{December 22, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Version & 0.3 \\
+Status & Personal POC \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------
+\section{Objective}
+
+An Android application that uses only the phone's sensors (accelerometer, gyroscope, GPS) to produce a harsh driving score and a textual explanation of that score.
+
+
+% ------------------------------------------------------------
+\section{Scope}
+
+\subsection{Included}
+\begin{itemize}
+  \item Sensor recording during a trip.
+  \item Detection of harsh braking, harsh acceleration and sharp cornering.
+  \item A per-trip score on a scale common to all trips.
+  \item A textual explanation of the score, built from several parameters.
+  \item Recording of support anomalies and the ability to delete a time interval.
+  \item Local storage only.
+\end{itemize}
+
+\subsection{Excluded}
+\begin{itemize}
+  \item Comparison with the real speed limit.
+  \item Maps and graphical visualizations (see the open points in the Design section).
+  \item Overall reports over several weeks or months and personalized adaptation.
+  \item Synchronization, user accounts, server.
+  \item iOS handling.
+  \item Validation against ground truth.
+  \item Detection of potholes and speed bumps.
+  \item Detection of driver distraction.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{User and usage}
+
+\textbf{Single user}: the driver using their own phone, Android only.
+
+\subsection{Main workflow}
+\begin{enumerate}
+  \item The driver places or mounts the phone and starts recording.
+  \item The driver drives. No interaction is required.
+  \item When stopped, the application computes the score and displays the trip summary.
+  \item The driver can review the detected events and the explanatory text.
+  \item The driver can delete an interval where the phone slipped or moved, and the score is recalculated.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\section{Functional requirements}
+The application will be built in Kotlin.\\
+The project will be assisted by Claude.
+
+\subsection{Event detection}
+
+Each event is recorded with its timestamp, position, measured value, applied threshold and speed at the time of the event.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+\toprule
+Event & Indicator & Initial threshold \\
+\midrule
+Harsh braking & Longitudinal deceleration & $< -3\,\mathrm{m/s^2}$ \\
+Harsh acceleration & Longitudinal acceleration & $> +3\,\mathrm{m/s^2}$ \\
+Sharp cornering & Lateral acceleration & $> 3\,\mathrm{m/s^2}$ \\
+... & ... & ...\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The thresholds are starting values, adjusted through personal tests (see the open points in the Design section).
+
+\subsection{Score}
+% -- TODO --
+
+\subsection{Textual explanation}
+% -- TODO --
+
+\subsection{Data}
+% -- TODO --
+
+% ------------------------------------------------------------
+\section{Non-functional requirements}
+\subsection{Performance and battery}
+
+
+\subsection{Platform}
+% -- TODO --
+
+\subsection{Privacy}
+% -- TODO --
+
+% ------------------------------------------------------------
+\section{Design}
+
+\subsection{Design principles}
+
+The design follows three principles, derived from the user workflow, the scope and the reference screens:
+
+\begin{enumerate}
+  \item \textbf{Calm while driving.} Nothing is shown during a trip except a minimal recording status. The recording screen shows one large value and one control per action.
+  \item \textbf{Explainable before pretty.} Every score is shown with a category label. A short description of each measurement is available in the application menu.
+  \item \textbf{Honest about uncertainty.} Anomalies and the limits of the measurement are visible on the trip summary and on the method page, not buried in a menu.
+\end{enumerate}
+
+\subsection{Logo}
+
+The name and the logo are not decided yet. They will be defined in a later version.
+
+\subsection{Visual theme}
+
+\begin{description}[style=nextline, leftmargin=0pt, itemsep=4pt]
+  \item[Platform] Material Design 3 (Android native), for components, spacing and motion.
+  \item[Shape] Rounded corners on cards and buttons, as in the references.
+  \item[Typography] Roboto. Large bold numbers for main values, with tabular figures.
+  \item[Colour] Light variant by default. A dark variant is available through a user setting. The primary colour is a pale orange, used for interface actions.
+  \item[Score bands] Three bands: green (smooth), orange (attentive), red (harsh). Each band has a text label.
+  \item[Iconography] Mostly filled icons, one per event type: braking, acceleration, cornering, anomaly.
+  \item[Motion] Minimal: short transitions only, under 300~ms. No animation during recording.
+\end{description}
+
+\subsection{Pages}
+
+The application contains five pages. Each page has a stated purpose and is tied to the part of the specification it serves.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Page & Linked to & Purpose \\
+\midrule
+Home (trip list) & Data & Trip list with score and distance. \\
+Recording & Acquisition, Main workflow & Start and stop recording. GPS status and timer only. \\
+Trip summary & Score, Textual explanation & Three tabs: \textit{Overview}, \textit{Events} and \textit{Anomalies}. \\
+Anomaly editing & Scope, Main workflow & Delete one anomaly interval from the timeline. \\
+Settings and method & Score, Data, Privacy, Acceptance criteria & Thresholds, export, data deletion, method and limitations. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Inspirations}
+
+The references below are screens from existing applications and mockups. Each one is used for a principle only. Inspirations are described by the principle borrowed, not by their appearance, to avoid copying an existing design.
+
+The layout of the trip summary comes from the first three references. The overview reference separates headline figures from the rest of the screen, and the figures sit in a grid of rounded tiles. The health dashboard shows the same tile style with one value and one label per card. The live workout reference provides the model for the recording page: one large value and two controls.
+
+\begin{center}
+\inspimg{tracking1.png}{Trip overview: tabs and figure grid}{Lonestar}\hfill
+\inspimg{tracking2.png}{Health dashboard: cards and timeline}{Fitness Tracker App - Daily Progress \& Stats from Dribbble}\hfill
+\inspimg{tracking3.png}{Live workout: recording screen}{Habiz App}
+\end{center}
+
+The score presentation comes from the running analytics reference. A main score carries a category label, here \textit{Excellent}, and a short sentence explains it. The trend charts of that reference are not used, since long-term reports are excluded. The login screens provide only the colour logic: each of the two variants uses one primary colour across the whole screen. The layout of those screens is not used.
+
+\begin{center}
+\inspimg{tracking4.png}{Running analytics: score and explanation}{Fitness Tracking Mobile App from Dribbble}\hfill
+\inspimg{tracking5.png}{Login screens: colour variants}{Vector app UI design login page from Vecteezy}
+\end{center}
+
+\subsection{Open points}\label{sec:points}
+
+\begin{description}[style=nextline, leftmargin=0pt, itemsep=4pt]
+  \item[Score thresholds] Define the limits of the three bands, once the formula is fixed.
+  \item[Primary colour contrast] Check that the pale orange is readable with white text and on white backgrounds.
+  \item[Map in version 1] The scope excludes maps. Confirm whether a route map should be added to the Overview tab in a later version.
+  \item[Anomaly timeline] Confirm whether the anomaly timeline uses one marker per anomaly or one band per interval.
+  \item[Name and logo] Decide the application name and the logo, later in the project.
+\end{description}
+
+% ------------------------------------------------------------
+\section{Acceptance criteria}
+
+Without ground truth, validation relies on personal testing.
+
+
+\end{document}
