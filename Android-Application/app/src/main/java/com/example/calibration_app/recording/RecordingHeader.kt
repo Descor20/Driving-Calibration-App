@@ -7,25 +7,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
-import com.example.calibration_app.ui.components.RoundButton
+import com.example.calibration_app.ui.components.BackButton
 
-/* Title on the left, "<" button on the top right */
+/* "<" button on the top left, then the title */
 @Composable
 fun RecordingHeader(back: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
+        BackButton(back)
+        Spacer(modifier = Modifier.width(16.dp))
         Text(
             text = stringResource(R.string.recording_title),
             fontSize = 32.sp,
             fontWeight = FontWeight.ExtraBold
         )
-        RoundButton(back) {
-            Text(text = "<", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        }
     }
 }
