@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Calibration-App</string>
+    <string name="hello">Hello,</string>
+    <string name="home_title">your trips</string>
+    <string name="home_subtitle">Drive smoothly, check your score.</string>
+    <string name="last_score">Last score</string>
+    <string name="total_distance">Total distance</string>
+    <string name="braking">Harsh braking</string>
+    <string name="acceleration">Harsh acceleration</string>
+    <string name="cornering">Sharp cornering</string>
+    <string name="recent_trips">Recent trips</string>
+    <string name="no_trip">No trip yet.</string>
+    <string name="home">Home</string>
+    <string name="method">Method</string>
+    <string name="settings">Settings</string>
+    <string name="recording_title">Recording</string>
+    <string name="start">Start</string>
+    <string name="coming_soon">This page comes later.</string>
+    <string name="sensors_next">The sensors come next.</string>
+</resources>
