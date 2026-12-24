@@ -1,5 +1,7 @@
 package com.example.calibration_app.recording
 
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -30,6 +32,7 @@ class RecordingService : Service() {
         when (intent?.action) {
             ACTION_START -> if (!RecordingState.running) begin()
             ACTION_STOP -> end()
+            ACTION_SHOW -> if (RecordingState.running) showAgain() else stopSelf()
             else -> stopSelf()
         }
         return START_NOT_STICKY
@@ -41,10 +44,21 @@ class RecordingService : Service() {
         super.onDestroy()
     }
 
+    // The notification was swiped away while recording: put it back
+    private fun showAgain() {
+        getSystemService(NotificationManager::class.java)
+            .notify(NOTIFICATION_ID, RecordingNotification(this, dismissedIntent()))
+    }
+
+    private fun dismissedIntent(): PendingIntent = PendingIntent.getService(
+        this, 0, Intent(this, RecordingService::class.java).setAction(ACTION_SHOW),
+        PendingIntent.FLAG_IMMUTABLE
+    )
+
     private fun begin() {
         try {
             val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
-            ServiceCompat.startForeground(this, NOTIFICATION_ID, RecordingNotification(this), type)
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, RecordingNotification(this, dismissedIntent()), type)
 
             val power = getSystemService(Context.POWER_SERVICE) as PowerManager
             wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "calibration_app:recording")
@@ -114,6 +128,7 @@ class RecordingService : Service() {
     companion object {
         private const val ACTION_START = "start"
         private const val ACTION_STOP = "stop"
+        private const val ACTION_SHOW = "show"
         private const val NOTIFICATION_ID = 1
         private const val MAX_ACCURACY_M = 30f
         private const val MAX_DURATION_MS = 6 * 60 * 60 * 1000L

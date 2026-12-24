@@ -9,7 +9,6 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
-import com.example.calibration_app.settings.GetNotifications
 
 /* What prevents the recording */
 enum class Problem { LOCATION_DENIED, LOCATION_APPROXIMATE, GPS_OFF }
@@ -26,7 +25,7 @@ fun IsGpsOn(context: Context): Boolean =
     (context.getSystemService(Context.LOCATION_SERVICE) as LocationManager)
         .isProviderEnabled(LocationManager.GPS_PROVIDER)
 
-/* Only what is still missing. Notifications are optional, and only if enabled in the settings. */
+/* Only what is still missing. The notification shows that a recording is running. */
 fun MissingPermissions(context: Context): Array<String> {
     val res = mutableListOf<String>()
     if (!HasPreciseLocation(context)) {
@@ -34,7 +33,7 @@ fun MissingPermissions(context: Context): Array<String> {
         res += Manifest.permission.ACCESS_FINE_LOCATION
         res += Manifest.permission.ACCESS_COARSE_LOCATION
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && GetNotifications(context)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         && !Granted(context, Manifest.permission.POST_NOTIFICATIONS)) {
         res += Manifest.permission.POST_NOTIFICATIONS
     }
