@@ -21,8 +21,14 @@
     <string name="no_online_account">Pas encore de compte en ligne, rien à déconnecter.</string>
     <string name="dark_mode">Mode sombre</string>
     <string name="notifications">Notifications</string>
-    <string name="contact_support">Contacter le support</string>
-    <string name="support_subject">Support Calibration-App</string>
-    <string name="no_mail_app">Aucune application mail. Écrivez à %1$s</string>
     <string name="language">Langue</string>
+    <string name="contact">Contact</string>
+    <string name="email">Votre email</string>
+    <string name="message">Message</string>
+    <string name="send">Envoyer</string>
+    <string name="sending">Envoi…</string>
+    <string name="message_sent">Message envoyé.</string>
+    <string name="send_failed">L\'envoi a échoué. Vérifiez votre connexion.</string>
+    <string name="not_configured">L\'envoi n\'est pas encore configuré.</string>
+    <string name="contact_privacy">Votre email et votre message sont envoyés au support par Internet.</string>
 </resources>

@@ -22,8 +22,14 @@
     <string name="no_online_account">No online account yet, nothing to log out from.</string>
     <string name="dark_mode">Dark mode</string>
     <string name="notifications">Notifications</string>
-    <string name="contact_support">Contact support</string>
-    <string name="support_subject">Calibration-App support</string>
-    <string name="no_mail_app">No mail app. Write to %1$s</string>
     <string name="language">Language</string>
+    <string name="contact">Contact</string>
+    <string name="email">Your email</string>
+    <string name="message">Message</string>
+    <string name="send">Send</string>
+    <string name="sending">Sending…</string>
+    <string name="message_sent">Message sent.</string>
+    <string name="send_failed">Sending failed. Check your connection.</string>
+    <string name="not_configured">Sending is not set up yet.</string>
+    <string name="contact_privacy">Your email and message are sent over the Internet to support.</string>
 </resources>

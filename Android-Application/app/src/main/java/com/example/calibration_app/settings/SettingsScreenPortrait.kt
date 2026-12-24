@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.example.calibration_app.R
 
 @Composable
-fun SettingsScreenPortrait(language: String, setLanguage: (String) -> Unit, dark: Boolean, setDark: (Boolean) -> Unit, notifications: Boolean, setNotifications: (Boolean) -> Unit, support: () -> Unit, back: () -> Unit) {
+fun SettingsScreenPortrait(language: String, setLanguage: (String) -> Unit, dark: Boolean, setDark: (Boolean) -> Unit, notifications: Boolean, setNotifications: (Boolean) -> Unit, contact: () -> Unit, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier
@@ -23,14 +23,14 @@ fun SettingsScreenPortrait(language: String, setLanguage: (String) -> Unit, dark
             SettingsHeader(back)
             Spacer(modifier = Modifier.height(24.dp))
             Column(
-                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 SwitchSetting(R.string.dark_mode, dark, setDark)
                 SwitchSetting(R.string.notifications, notifications, setNotifications)
                 LanguageSetting(language, setLanguage)
-                SupportSetting(support)
             }
+            ContactButton(contact)
         }
     }
 }
