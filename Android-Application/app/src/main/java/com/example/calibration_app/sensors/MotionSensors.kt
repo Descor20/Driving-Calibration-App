@@ -24,6 +24,11 @@ class MotionSensors(context: Context) : SensorEventListener {
         return true
     }
 
+    /* Forget what was measured before the GPS was ready */
+    fun reset() {
+        samples = 0
+    }
+
     fun stop() {
         manager.unregisterListener(this)
     }

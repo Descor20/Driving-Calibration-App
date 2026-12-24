@@ -36,10 +36,6 @@
     <string name="ready">Mount the phone firmly, then start.</string>
     <string name="gps_waiting">Waiting for GPS…</string>
     <string name="gps_ok">GPS OK</string>
-    <string name="permission_title">Location access</string>
-    <string name="permission_text">Your precise location is used to measure speed and distance during a trip, also with the screen off. It is only used while recording.</string>
-    <string name="continue_button">Continue</string>
-    <string name="cancel">Cancel</string>
     <string name="location_denied">Location access was refused. Allow it to record a trip.</string>
     <string name="location_approximate">Only the approximate location is allowed. Turn on precise location.</string>
     <string name="gps_off">The GPS is off. Turn on location.</string>
@@ -49,4 +45,13 @@
     <string name="result_duration">Duration: %1$s</string>
     <string name="result_distance">Distance: %1$s km</string>
     <string name="result_samples">Sensor samples: %1$d</string>
+    <string name="recorded_trips">Recorded trips</string>
+    <string name="stats_title">Statistics</string>
+    <string name="longest_distance">Longest distance</string>
+    <string name="longest_duration">Longest trip</string>
+    <string name="top_speed">Top speed</string>
+    <string name="chart_distance">Distance (km)</string>
+    <string name="chart_duration">Duration (min)</string>
+    <string name="chart_average_speed">Average speed (km/h)</string>
+    <string name="chart_top_speed">Top speed (km/h)</string>
 </resources>

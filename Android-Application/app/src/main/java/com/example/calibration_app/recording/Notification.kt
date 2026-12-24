@@ -26,7 +26,9 @@ fun RecordingNotification(context: Context, dismissed: PendingIntent): Notificat
         context.packageManager.getLaunchIntentForPackage(context.packageName),
         PendingIntent.FLAG_IMMUTABLE)
 
-    val duration = if (RecordingState.running) SystemClock.elapsedRealtime() - RecordingState.startElapsed else 0L
+    // No clock while waiting for the GPS
+    val started = RecordingState.running && RecordingState.startElapsed != 0L
+    val duration = if (started) SystemClock.elapsedRealtime() - RecordingState.startElapsed else 0L
 
     return NotificationCompat.Builder(context, CHANNEL)
         .setSmallIcon(R.drawable.ic_record)
@@ -34,7 +36,8 @@ fun RecordingNotification(context: Context, dismissed: PendingIntent): Notificat
         .setContentIntent(open)
         .setOngoing(true)
         .setOnlyAlertOnce(true)
-        .setUsesChronometer(true)
+        .setUsesChronometer(started)
+        .setShowWhen(started)
         .setWhen(System.currentTimeMillis() - duration)
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)          // also on the lock screen
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)

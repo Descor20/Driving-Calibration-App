@@ -1,0 +1,19 @@
+package com.example.calibration_app.data
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(entities = [TripEntity::class], version = 1, exportSchema = false)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun trips(): TripDao
+}
+
+private var database: AppDatabase? = null
+
+@Synchronized
+fun GetDatabase(context: Context): AppDatabase = database
+    ?: Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "trips.db")
+        .build()
+        .also { database = it }

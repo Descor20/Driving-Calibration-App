@@ -1,30 +1,26 @@
 package com.example.calibration_app.home
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
+import com.example.calibration_app.data.TripEntity
+import com.example.calibration_app.stats.TripRow
 
-/* The trip list will come with the storage */
+/* The three last trips */
 @Composable
-fun RecentTrips() {
+fun RecentTrips(trips: List<TripEntity>) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(text = stringResource(R.string.recent_trips), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-        ) {
-            Text(text = stringResource(R.string.no_trip), modifier = Modifier.padding(20.dp))
+        if (trips.isEmpty()) {
+            Text(text = stringResource(R.string.no_trip))
+        }
+        for (trip in trips) {
+            TripRow(trip)
         }
     }
 }

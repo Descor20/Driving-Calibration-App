@@ -35,10 +35,6 @@
     <string name="ready">Fixez bien le téléphone, puis démarrez.</string>
     <string name="gps_waiting">En attente du GPS…</string>
     <string name="gps_ok">GPS OK</string>
-    <string name="permission_title">Accès à la position</string>
-    <string name="permission_text">Votre position précise sert à mesurer la vitesse et la distance pendant un trajet, même écran éteint. Elle n\'est utilisée que pendant l\'enregistrement.</string>
-    <string name="continue_button">Continuer</string>
-    <string name="cancel">Annuler</string>
     <string name="location_denied">L\'accès à la position a été refusé. Autorisez-le pour enregistrer un trajet.</string>
     <string name="location_approximate">Seule la position approximative est autorisée. Activez la position précise.</string>
     <string name="gps_off">Le GPS est désactivé. Activez la localisation.</string>
@@ -48,4 +44,13 @@
     <string name="result_duration">Durée : %1$s</string>
     <string name="result_distance">Distance : %1$s km</string>
     <string name="result_samples">Mesures des capteurs : %1$d</string>
+    <string name="recorded_trips">Trajets enregistrés</string>
+    <string name="stats_title">Statistiques</string>
+    <string name="longest_distance">Plus longue distance</string>
+    <string name="longest_duration">Plus long trajet</string>
+    <string name="top_speed">Vitesse maximale</string>
+    <string name="chart_distance">Distance (km)</string>
+    <string name="chart_duration">Durée (min)</string>
+    <string name="chart_average_speed">Vitesse moyenne (km/h)</string>
+    <string name="chart_top_speed">Vitesse maximale (km/h)</string>
 </resources>
