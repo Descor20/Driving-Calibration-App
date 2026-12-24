@@ -21,8 +21,9 @@ fun HomeScreenPortrait(summary: HomeSummary, memberSince: Long, record: () -> Un
             ) {
                 HomeHeader(memberSince, settings, logout)
                 HeadlineFigures(summary)
+                TripCount(summary.tripCount)
                 TileGrid(summary, record)
-                RecentTrips()
+                RecentTrips(summary.tripCount)
             }
             Spacer(modifier = Modifier.height(12.dp))
             NavBar(record, settings)

@@ -2,6 +2,7 @@ package com.example.calibration_app.home
 
 /* What the home page shows. Empty until trips are recorded. */
 data class HomeSummary(
+    val tripCount: Int = 0,
     val lastScore: Int? = null,
     val totalKm: Double = 0.0,
     val braking: Int = 0,

@@ -25,7 +25,8 @@ fun HomeScreenLandscape(summary: HomeSummary, memberSince: Long, record: () -> U
                 ) {
                     HomeHeader(memberSince, settings, logout)
                     HeadlineFigures(summary)
-                    RecentTrips()
+                    TripCount(summary.tripCount)
+                    RecentTrips(summary.tripCount)
                 }
                 Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     TileGrid(summary, record)

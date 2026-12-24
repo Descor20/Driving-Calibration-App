@@ -16,7 +16,7 @@ import com.example.calibration_app.R
 
 /* The trip list will come with the storage */
 @Composable
-fun RecentTrips() {
+fun RecentTrips(count: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(text = stringResource(R.string.recent_trips), fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Card(
@@ -24,7 +24,7 @@ fun RecentTrips() {
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
         ) {
-            Text(text = stringResource(R.string.no_trip), modifier = Modifier.padding(20.dp))
+            Text(text = stringResource(if (count == 0) R.string.no_trip else R.string.details_later), modifier = Modifier.padding(20.dp))
         }
     }
 }

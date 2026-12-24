@@ -113,6 +113,7 @@ class RecordingService : Service() {
                 motion?.samples ?: 0
             )
             RecordingState.running = false
+            AddTrip(this)
         }
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
