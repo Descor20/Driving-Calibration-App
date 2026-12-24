@@ -5,14 +5,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 
 @Composable
-fun HomeScreen(summary: HomeSummary, record: () -> Unit, method: () -> Unit, settings: () -> Unit) {
+fun HomeScreen(summary: HomeSummary, memberSince: Long, record: () -> Unit, settings: () -> Unit, logout: () -> Unit) {
 
     val configuration = LocalConfiguration.current
     val isPortrait = configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 
     if (isPortrait) {
-        HomeScreenPortrait(summary, record, method, settings)
+        HomeScreenPortrait(summary, memberSince, record, settings, logout)
     } else {
-        HomeScreenLandscape(summary, record, method, settings)
+        HomeScreenLandscape(summary, memberSince, record, settings, logout)
     }
 }

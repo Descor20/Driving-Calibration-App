@@ -11,3 +11,10 @@ val Peach = Color(0xFFFFD9B5)
 val Sage = Color(0xFFC5D5B8)
 val SkyMist = Color(0xFFE6EEF7)
 val WarmMist = Color(0xFFFFF0E3)
+
+// ----- Dark mode -----
+val Night = Color(0xFF17130F)
+val NightBlue = Color(0xFF10151C)
+val NightCard = Color(0xFF2A231D)
+val NightButton = Color(0xFF3A3028)
+val LightSand = Color(0xFFFFE3C7)

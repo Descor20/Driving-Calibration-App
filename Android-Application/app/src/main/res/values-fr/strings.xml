@@ -1,0 +1,28 @@
+<resources>
+    <string name="hello">Bonjour,</string>
+    <string name="home_title">vos trajets</string>
+    <string name="home_subtitle">Conduisez en douceur, suivez votre score.</string>
+    <string name="last_score">Dernier score</string>
+    <string name="total_distance">Distance totale</string>
+    <string name="braking">Freinage brusque</string>
+    <string name="acceleration">Accélération brusque</string>
+    <string name="cornering">Virage serré</string>
+    <string name="recent_trips">Trajets récents</string>
+    <string name="no_trip">Aucun trajet pour l\'instant.</string>
+    <string name="home">Accueil</string>
+    <string name="settings">Réglages</string>
+    <string name="recording_title">Enregistrement</string>
+    <string name="start">Démarrer</string>
+    <string name="sensors_next">Les capteurs arrivent ensuite.</string>
+    <string name="my_account">Mon compte</string>
+    <string name="local_user">Utilisateur local</string>
+    <string name="member_since">Membre depuis le %1$s</string>
+    <string name="log_out">Se déconnecter</string>
+    <string name="no_online_account">Pas encore de compte en ligne, rien à déconnecter.</string>
+    <string name="dark_mode">Mode sombre</string>
+    <string name="notifications">Notifications</string>
+    <string name="contact_support">Contacter le support</string>
+    <string name="support_subject">Support Calibration-App</string>
+    <string name="no_mail_app">Aucune application mail. Écrivez à %1$s</string>
+    <string name="language">Langue</string>
+</resources>

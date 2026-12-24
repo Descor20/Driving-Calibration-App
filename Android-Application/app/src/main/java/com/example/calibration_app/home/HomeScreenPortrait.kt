@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun HomeScreenPortrait(summary: HomeSummary, record: () -> Unit, method: () -> Unit, settings: () -> Unit) {
+fun HomeScreenPortrait(summary: HomeSummary, memberSince: Long, record: () -> Unit, settings: () -> Unit, logout: () -> Unit) {
     HomeBackground {
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
@@ -19,7 +19,7 @@ fun HomeScreenPortrait(summary: HomeSummary, record: () -> Unit, method: () -> U
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
-                HomeHeader(method)
+                HomeHeader(memberSince, settings, logout)
                 HeadlineFigures(summary)
                 TileGrid(summary, record)
                 RecentTrips()
