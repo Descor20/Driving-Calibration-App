@@ -1,0 +1,30 @@
+package com.example.calibration_app.stats
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.calibration_app.common.FormatDuration
+import com.example.calibration_app.data.TripEntity
+import java.text.DateFormat
+import java.util.Date
+
+/* Date, duration and distance of one trip */
+@Composable
+fun TripRow(trip: TripEntity) {
+    val locale = LocalContext.current.resources.configuration.locales[0]
+    val date = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
+        .format(Date(trip.startTime))
+
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = date, fontWeight = FontWeight.Bold)
+            Text(text = FormatDuration(trip.durationMs) + "  ·  " + FormatNumber(Kilometers(trip.distance)) + " km")
+        }
+    }
+}

@@ -14,6 +14,8 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.example.calibration_app.data.SaveTrip
+import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.sensors.GpsTracker
 import com.example.calibration_app.sensors.MotionSensors
 
@@ -25,6 +27,7 @@ class RecordingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var previous: Location? = null
     private var distance = 0f
+    private var maxSpeed = 0f
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -79,6 +82,7 @@ class RecordingService : Service() {
         }
 
         distance = 0f
+        maxSpeed = 0f
         previous = null
         RecordingState.result = null
         RecordingState.failed = false
@@ -98,6 +102,8 @@ class RecordingService : Service() {
         }
         // An imprecise fix would corrupt the distance
         if (location.accuracy > MAX_ACCURACY_M) return
+
+        if (location.speed > maxSpeed) maxSpeed = location.speed
 
         val last = previous
         // A stopped car must not gain distance from GPS noise
@@ -120,10 +126,17 @@ class RecordingService : Service() {
                 motion?.samples ?: 0
             )
             RecordingState.running = false
-            AddTrip(this)
+            // A trip without any GPS position has not really started
+            if (RecordingState.startElapsed != 0L) save()
         }
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
+    }
+
+    private fun save() {
+        val duration = SystemClock.elapsedRealtime() - RecordingState.startElapsed
+        SaveTrip(this, TripEntity(startTime = System.currentTimeMillis() - duration,
+            durationMs = duration, distance = distance, maxSpeed = maxSpeed))
     }
 
     private fun release() {

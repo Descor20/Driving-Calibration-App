@@ -9,15 +9,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.calibration_app.R
 
-/* Floating bar at the bottom: home, record, settings */
+/* Floating bar at the bottom: home, record, statistics, settings */
 @Composable
-fun NavBar(record: () -> Unit, settings: () -> Unit) {
+fun NavBar(record: () -> Unit, stats: () -> Unit, settings: () -> Unit) {
     Row(
         modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).padding(6.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         NavItem(R.drawable.ic_home, R.string.home, true) { }
         NavItem(R.drawable.ic_record, R.string.recording_title, false, record)
+        NavItem(R.drawable.ic_stats, R.string.stats_title, false, stats)
         NavItem(R.drawable.ic_settings, R.string.settings, false, settings)
     }
 }

@@ -3,18 +3,21 @@ package com.example.calibration_app.home
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import com.example.calibration_app.R
 import com.example.calibration_app.common.BaseActivity
 import com.example.calibration_app.profile.GetAccountCreation
-import com.example.calibration_app.recording.GetTripCount
+import com.example.calibration_app.data.LoadTrips
+import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.recording.RecordingContract
 import com.example.calibration_app.settings.SettingsContract
+import com.example.calibration_app.stats.StatsContract
 import com.example.calibration_app.ui.theme.CalibrationTheme
 
 class HomeActivity : BaseActivity() {
 
-    private val tripCount = mutableIntStateOf(0)
+    private val trips = mutableStateOf<List<TripEntity>>(emptyList())
+    private val statsLauncher = registerForActivityResult(StatsContract()) { }
 
     private val recordingLauncher = registerForActivityResult(RecordingContract()) { }
     private val settingsLauncher = registerForActivityResult(SettingsContract()) { }
@@ -26,9 +29,14 @@ class HomeActivity : BaseActivity() {
         setContent {
             CalibrationTheme {
                 HomeScreen(
-                    HomeSummary(tripCount = tripCount.intValue),
+                    HomeSummary(
+                        tripCount = trips.value.size,
+                        recent = trips.value.takeLast(3).reversed(),
+                        totalKm = trips.value.sumOf { it.distance.toDouble() } / 1000.0
+                    ),
                     memberSince,
                     { recordingLauncher.launch(Unit) },
+                    { statsLauncher.launch(Unit) },
                     { settingsLauncher.launch(Unit) },
                     { logout() }
                 )
@@ -36,10 +44,10 @@ class HomeActivity : BaseActivity() {
         }
     }
 
-    // The count changes after a recording
+    // The trips change after a recording
     override fun onResume() {
         super.onResume()
-        tripCount.intValue = GetTripCount(this)
+        LoadTrips(this) { trips.value = it }
     }
 
     // There is no online account yet: nothing to disconnect from
