@@ -44,7 +44,7 @@ class RecordingService : Service() {
         super.onDestroy()
     }
 
-    // The notification was swiped away while recording: put it back
+    // Posts the notification again: swiped away, or the clock has just started
     private fun showAgain() {
         getSystemService(NotificationManager::class.java)
             .notify(NOTIFICATION_ID, RecordingNotification(this, dismissedIntent()))
@@ -83,12 +83,19 @@ class RecordingService : Service() {
         RecordingState.result = null
         RecordingState.failed = false
         RecordingState.lastFixElapsed = 0L
-        RecordingState.startElapsed = SystemClock.elapsedRealtime()
+        RecordingState.startElapsed = 0L      // the clock waits for the GPS
         RecordingState.running = true
     }
 
     private fun onFix(location: Location) {
+        val first = RecordingState.startElapsed == 0L
         RecordingState.lastFixElapsed = SystemClock.elapsedRealtime()
+        // First position: the trip really starts now
+        if (first) {
+            RecordingState.startElapsed = RecordingState.lastFixElapsed
+            motion?.reset()
+            showAgain()
+        }
         // An imprecise fix would corrupt the distance
         if (location.accuracy > MAX_ACCURACY_M) return
 
