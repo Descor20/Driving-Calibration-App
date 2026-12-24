@@ -2,34 +2,38 @@ package com.example.calibration_app.home
 
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import com.example.calibration_app.R
+import com.example.calibration_app.common.BaseActivity
+import com.example.calibration_app.profile.GetAccountCreation
 import com.example.calibration_app.recording.RecordingContract
+import com.example.calibration_app.settings.SettingsContract
 import com.example.calibration_app.ui.theme.CalibrationTheme
 
-class HomeActivity : ComponentActivity() {
+class HomeActivity : BaseActivity() {
 
     private val recordingLauncher = registerForActivityResult(RecordingContract()) { }
+    private val settingsLauncher = registerForActivityResult(SettingsContract()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        val memberSince = GetAccountCreation(this)
 
         setContent {
             CalibrationTheme {
                 HomeScreen(
                     HomeSummary(),
+                    memberSince,
                     { recordingLauncher.launch(Unit) },
-                    { soon() },     // method page
-                    { soon() }      // settings page
+                    { settingsLauncher.launch(Unit) },
+                    { logout() }
                 )
             }
         }
     }
 
-    private fun soon() {
-        Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show()
+    // There is no online account yet: nothing to disconnect from
+    private fun logout() {
+        Toast.makeText(this, R.string.no_online_account, Toast.LENGTH_SHORT).show()
     }
 }
