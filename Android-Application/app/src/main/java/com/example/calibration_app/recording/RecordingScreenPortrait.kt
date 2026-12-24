@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun RecordingScreenPortrait(start: () -> Unit, back: () -> Unit) {
+fun RecordingScreenPortrait(problem: Problem?, start: () -> Unit, stop: () -> Unit, fix: () -> Unit, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier
@@ -20,8 +20,10 @@ fun RecordingScreenPortrait(start: () -> Unit, back: () -> Unit) {
             RecordingHeader(back)
             Spacer(modifier = Modifier.weight(1f))
             Timer()
+            StatusMessage(problem, fix)
+            ResultSummary()
             Spacer(modifier = Modifier.weight(1f))
-            StartButton(start, Modifier.fillMaxWidth())
+            RecordingButton(start, stop, Modifier.fillMaxWidth())
         }
     }
 }

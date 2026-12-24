@@ -1,16 +1,27 @@
 package com.example.calibration_app.recording
 
+import android.os.SystemClock
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.calibration_app.common.FormatDuration
+import kotlinx.coroutines.delay
 
-/* Fixed for now, it will run with the sensors */
 @Composable
 fun Timer() {
+    var now by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
+    val running = RecordingState.running
+
+    LaunchedEffect(running) {
+        while (running) {
+            now = SystemClock.elapsedRealtime()
+            delay(500)
+        }
+    }
     Text(
-        text = "00:00",
+        text = FormatDuration(if (running) now - RecordingState.startElapsed else 0L),
         style = TextStyle(fontSize = 72.sp, fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum")
     )
 }

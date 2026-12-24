@@ -12,12 +12,14 @@ import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
 
 @Composable
-fun StartButton(start: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick = { start() }, modifier = modifier.height(56.dp)) {
+fun RecordingButton(start: () -> Unit, stop: () -> Unit, modifier: Modifier = Modifier) {
+    val running = RecordingState.running
+
+    Button(onClick = { if (running) stop() else start() }, modifier = modifier.height(72.dp)) {
         Text(
-            text = stringResource(R.string.start),
+            text = stringResource(if (running) R.string.stop else R.string.start),
             fontWeight = FontWeight.Bold,
-            fontSize = 20.sp
+            fontSize = 24.sp
         )
     }
 }
