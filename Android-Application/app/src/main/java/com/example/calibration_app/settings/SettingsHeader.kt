@@ -10,6 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
+import com.example.calibration_app.ui.components.AppLogo
 import com.example.calibration_app.ui.components.BackButton
 
 @Composable
@@ -25,5 +26,7 @@ fun SettingsHeader(back: () -> Unit) {
             fontSize = 32.sp,
             fontWeight = FontWeight.ExtraBold
         )
+        Spacer(modifier = Modifier.weight(1f))
+        AppLogo()
     }
 }

@@ -10,6 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
+import com.example.calibration_app.ui.components.AppLogo
 import com.example.calibration_app.ui.components.BackButton
 
 @Composable
@@ -18,5 +19,7 @@ fun StatsHeader(back: () -> Unit) {
         BackButton(back)
         Spacer(modifier = Modifier.width(16.dp))
         Text(text = stringResource(R.string.stats_title), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(modifier = Modifier.weight(1f))
+        AppLogo()
     }
 }
