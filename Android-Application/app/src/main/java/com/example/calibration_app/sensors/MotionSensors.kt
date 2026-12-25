@@ -7,7 +7,11 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 
 /* Accelerometer and gyroscope. No permission is needed for them. */
-class MotionSensors(context: Context) : SensorEventListener {
+class MotionSensors(
+    context: Context,
+    private val onAcceleration: (FloatArray, Long) -> Unit,
+    private val onRotation: (FloatArray, Long) -> Unit
+) : SensorEventListener {
 
     private val manager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
 
@@ -33,9 +37,13 @@ class MotionSensors(context: Context) : SensorEventListener {
         manager.unregisterListener(this)
     }
 
-    // Only counted for now, the detection will use the values
+    // Values in the phone frame, time in nanoseconds
     override fun onSensorChanged(event: SensorEvent) {
         samples++
+        when (event.sensor.type) {
+            Sensor.TYPE_ACCELEROMETER -> onAcceleration(event.values, event.timestamp)
+            Sensor.TYPE_GYROSCOPE -> onRotation(event.values, event.timestamp)
+        }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}

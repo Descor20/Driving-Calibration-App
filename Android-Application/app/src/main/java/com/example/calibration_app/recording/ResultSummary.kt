@@ -26,6 +26,8 @@ fun ResultSummary() {
             Text(stringResource(R.string.trip_finished), fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.result_duration, FormatDuration(result.durationMs)))
             Text(stringResource(R.string.result_distance, String.format(locale, "%.2f", result.distance / 1000f)))
+            Text(stringResource(R.string.result_corners, result.turns.sharpCorners))
+            Text(stringResource(R.string.result_lateral, String.format(locale, "%.1f", result.turns.maxLateral)))
             Text(stringResource(R.string.result_samples, result.samples))
         }
     }

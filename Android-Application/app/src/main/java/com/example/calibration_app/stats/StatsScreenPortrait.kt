@@ -17,6 +17,7 @@ fun StatsScreenPortrait(trips: List<TripEntity>, back: () -> Unit) {
             Spacer(modifier = Modifier.height(16.dp))
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item { Records(trips) }
+                item { TurnRecords(trips) }
                 item { Charts(trips) }
                 item { TripsTitle(trips.size) }
                 items(trips.asReversed(), key = { it.id }) { TripRow(it) }

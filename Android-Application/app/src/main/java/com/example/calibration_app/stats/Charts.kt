@@ -15,5 +15,6 @@ fun Charts(trips: List<TripEntity>) {
         ChartCard(R.string.chart_duration, trips.map { Minutes(it.durationMs) })
         ChartCard(R.string.chart_average_speed, trips.map { AverageSpeed(it) })
         ChartCard(R.string.chart_top_speed, trips.map { KmPerHour(it.maxSpeed) })
+        TurnCharts(trips)
     }
 }

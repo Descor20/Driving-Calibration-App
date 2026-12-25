@@ -32,7 +32,8 @@ class HomeActivity : BaseActivity() {
                     HomeSummary(
                         tripCount = trips.value.size,
                         recent = trips.value.takeLast(3).reversed(),
-                        totalKm = trips.value.sumOf { it.distance.toDouble() } / 1000.0
+                        totalKm = trips.value.sumOf { it.distance.toDouble() } / 1000.0,
+                        cornering = trips.value.sumOf { it.sharpCorners ?: 0 }
                     ),
                     memberSince,
                     { recordingLauncher.launch(Unit) },

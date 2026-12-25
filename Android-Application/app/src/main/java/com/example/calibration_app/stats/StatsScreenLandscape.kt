@@ -22,6 +22,7 @@ fun StatsScreenLandscape(trips: List<TripEntity>, back: () -> Unit) {
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item { Records(trips) }
+                    item { TurnRecords(trips) }
                     item { TripsTitle(trips.size) }
                     items(trips.asReversed(), key = { it.id }) { TripRow(it) }
                 }

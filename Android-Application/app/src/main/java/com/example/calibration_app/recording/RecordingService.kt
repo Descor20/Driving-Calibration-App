@@ -14,6 +14,8 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.example.calibration_app.analysis.TurnAnalyzer
+import com.example.calibration_app.analysis.Vector3
 import com.example.calibration_app.data.SaveTrip
 import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.sensors.GpsTracker
@@ -23,6 +25,7 @@ import com.example.calibration_app.sensors.MotionSensors
 class RecordingService : Service() {
 
     private var motion: MotionSensors? = null
+    private var turns = TurnAnalyzer()
     private var gps: GpsTracker? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var previous: Location? = null
@@ -67,7 +70,12 @@ class RecordingService : Service() {
             wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "calibration_app:recording")
                 .apply { acquire(MAX_DURATION_MS) }
 
-            val sensors = MotionSensors(this)
+            turns = TurnAnalyzer()
+            val sensors = MotionSensors(
+                this,
+                { values, time -> turns.onAcceleration(Vector3(values[0], values[1], values[2]), time) },
+                { values, time -> turns.onRotation(Vector3(values[0], values[1], values[2]), time) }
+            )
             val tracker = GpsTracker(this) { onFix(it) }
             motion = sensors
             gps = tracker
@@ -98,11 +106,13 @@ class RecordingService : Service() {
         if (first) {
             RecordingState.startElapsed = RecordingState.lastFixElapsed
             motion?.reset()
+            turns.reset()
             showAgain()
         }
         // An imprecise fix would corrupt the distance
         if (location.accuracy > MAX_ACCURACY_M) return
 
+        turns.onSpeed(location.speed)
         if (location.speed > maxSpeed) maxSpeed = location.speed
 
         val last = previous
@@ -123,7 +133,8 @@ class RecordingService : Service() {
             RecordingState.result = TripResult(
                 SystemClock.elapsedRealtime() - RecordingState.startElapsed,
                 distance,
-                motion?.samples ?: 0
+                motion?.samples ?: 0,
+                turns.measures()
             )
             RecordingState.running = false
             // A trip without any GPS position has not really started
@@ -135,8 +146,11 @@ class RecordingService : Service() {
 
     private fun save() {
         val duration = SystemClock.elapsedRealtime() - RecordingState.startElapsed
+        val measures = turns.measures()
         SaveTrip(this, TripEntity(startTime = System.currentTimeMillis() - duration,
-            durationMs = duration, distance = distance, maxSpeed = maxSpeed))
+            durationMs = duration, distance = distance, maxSpeed = maxSpeed,
+            sharpCorners = measures.sharpCorners, maxLateral = measures.maxLateral,
+            maxTurnRate = measures.maxTurnRate))
     }
 
     private fun release() {
