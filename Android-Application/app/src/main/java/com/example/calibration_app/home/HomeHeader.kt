@@ -9,12 +9,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
+import com.example.calibration_app.ui.components.AppLogo
 import com.example.calibration_app.profile.ProfileButton
 
 @Composable
 fun HomeHeader(memberSince: Long, settings: () -> Unit, logout: () -> Unit) {
     Column {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AppLogo()
             ProfileButton(memberSince, settings, logout)
         }
         Text(text = stringResource(R.string.hello), fontSize = 32.sp, fontWeight = FontWeight.Light)

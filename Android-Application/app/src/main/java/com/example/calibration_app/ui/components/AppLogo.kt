@@ -1,0 +1,19 @@
+package com.example.calibration_app.ui.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import com.example.calibration_app.R
+
+/* Small logo shown in the header of the main pages */
+@Composable
+fun AppLogo() {
+    Image(
+        painter = painterResource(R.drawable.ic_app_logo),
+        contentDescription = null,
+        modifier = Modifier.size(40.dp)
+    )
+}
