@@ -35,6 +35,9 @@ class HomeActivity : BaseActivity() {
                         tripCount = trips.value.size,
                         recent = trips.value.takeLast(3).reversed(),
                         totalKm = trips.value.sumOf { it.distance.toDouble() } / 1000.0,
+                        lastScore = trips.value.lastOrNull { it.score != null }?.score,
+                        braking = trips.value.sumOf { it.brakings ?: 0 },
+                        acceleration = trips.value.sumOf { it.accelerations ?: 0 },
                         cornering = trips.value.sumOf { it.sharpCorners ?: 0 }
                     ),
                     memberSince,

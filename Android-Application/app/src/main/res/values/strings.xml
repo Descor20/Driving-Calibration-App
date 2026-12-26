@@ -84,4 +84,13 @@
     <string name="delete_trip">Delete trip</string>
     <string name="delete_warning">This trip, its speed curve and its replay will be erased. This cannot be undone.</string>
     <string name="delete_confirm">Delete</string>
+    <string name="band_smooth">Smooth</string>
+    <string name="band_attentive">Attentive</string>
+    <string name="band_harsh">Harsh</string>
+    <string name="result_brakings">Harsh braking: %1$d</string>
+    <string name="result_accelerations">Harsh acceleration: %1$d</string>
+    <string name="score_method">Provisional score: 100, minus 10 points per harsh event and per 10 km, more if it is strong.</string>
+    <string name="from_accelerometer">Braking and acceleration measured with the accelerometer.</string>
+    <string name="from_gps">Accelerometer not calibrated: braking and acceleration estimated from the GPS, less precise.</string>
+    <string name="chart_score">Score</string>
 </resources>

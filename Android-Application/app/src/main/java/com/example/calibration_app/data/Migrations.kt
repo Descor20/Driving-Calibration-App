@@ -31,3 +31,12 @@ val ADD_MOTION_POINTS = object : Migration(3, 4) {
         )
     }
 }
+
+/* Version 5: braking, acceleration and score */
+val ADD_SCORE = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        for (column in listOf("brakings", "accelerations", "score", "calibrated")) {
+            db.execSQL("ALTER TABLE trips ADD COLUMN $column INTEGER")
+        }
+    }
+}

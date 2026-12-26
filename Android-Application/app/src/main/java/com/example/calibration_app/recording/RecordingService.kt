@@ -14,8 +14,8 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import com.example.calibration_app.analysis.SpeedChange
-import com.example.calibration_app.analysis.TurnAnalyzer
+import com.example.calibration_app.analysis.ComputeScore
+import com.example.calibration_app.analysis.DrivingAnalyzer
 import com.example.calibration_app.analysis.Vector3
 import com.example.calibration_app.data.MotionPointEntity
 import com.example.calibration_app.data.SaveTrip
@@ -32,8 +32,7 @@ import com.example.calibration_app.settings.GetNotifications
 class RecordingService : Service() {
 
     private var motion: MotionSensors? = null
-    private var turns = TurnAnalyzer()
-    private var speedChange = SpeedChange()
+    private var analyzer = DrivingAnalyzer()
     private val movements = mutableListOf<MotionPointEntity>()
     private var gps: GpsTracker? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -87,13 +86,12 @@ class RecordingService : Service() {
             wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "calibration_app:recording")
                 .apply { acquire(MAX_DURATION_MS) }
 
-            turns = TurnAnalyzer()
-            speedChange = SpeedChange()
+            analyzer = DrivingAnalyzer()
             val sensors = MotionSensors(
                 this,
-                { values, time -> turns.onAcceleration(Vector3(values[0], values[1], values[2]), time) },
+                { values, time -> analyzer.onAcceleration(Vector3(values[0], values[1], values[2]), time) },
                 { values, time ->
-                    turns.onRotation(Vector3(values[0], values[1], values[2]), time)
+                    analyzer.onRotation(Vector3(values[0], values[1], values[2]), time)
                     keepMovement()
                 }
             )
@@ -130,14 +128,13 @@ class RecordingService : Service() {
         if (first) {
             RecordingState.startElapsed = RecordingState.lastFixElapsed
             motion?.reset()
-            turns.reset()
+            analyzer.reset()
             showAgain()
         }
         // An imprecise fix would corrupt the distance
         if (location.accuracy > MAX_ACCURACY_M) return
 
-        turns.onSpeed(location.speed)
-        speedChange.onSpeed(location.speed, RecordingState.lastFixElapsed)
+        analyzer.onSpeed(location.speed, RecordingState.lastFixElapsed)
         speeds.add(SpeedPointEntity(timeMs = RecordingState.lastFixElapsed - RecordingState.startElapsed,
             speed = location.speed))
         if (location.speed > maxSpeed) maxSpeed = location.speed
@@ -158,8 +155,8 @@ class RecordingService : Service() {
         val last = movements.lastOrNull()
         if (last != null && time - last.timeMs < MOVEMENT_PERIOD_MS) return
 
-        val point = MotionPointEntity(timeMs = time, lateral = turns.lateral,
-            longitudinal = speedChange.at(now))
+        val point = MotionPointEntity(timeMs = time, lateral = analyzer.lateral,
+            longitudinal = analyzer.longitudinal)
         movements.add(point)
         RecordingState.movement = point
     }
@@ -171,11 +168,13 @@ class RecordingService : Service() {
 
     private fun end() {
         if (RecordingState.running) {
+            val measures = analyzer.measures()
             RecordingState.result = TripResult(
                 SystemClock.elapsedRealtime() - RecordingState.startElapsed,
                 distance,
                 motion?.samples ?: 0,
-                turns.measures()
+                measures,
+                ComputeScore(measures.penalty, distance)
             )
             RecordingState.running = false
             // A trip without any GPS position has not really started
@@ -187,11 +186,13 @@ class RecordingService : Service() {
 
     private fun save() {
         val duration = SystemClock.elapsedRealtime() - RecordingState.startElapsed
-        val measures = turns.measures()
+        val measures = analyzer.measures()
         SaveTrip(this, TripEntity(startTime = System.currentTimeMillis() - duration,
             durationMs = duration, distance = distance, maxSpeed = maxSpeed,
             sharpCorners = measures.sharpCorners, maxLateral = measures.maxLateral,
-            maxTurnRate = measures.maxTurnRate), speeds.toList(), movements.toList())
+            maxTurnRate = measures.maxTurnRate,
+            brakings = measures.brakings, accelerations = measures.accelerations,
+            score = ComputeScore(measures.penalty, distance), calibrated = measures.calibrated), speeds.toList(), movements.toList())
     }
 
     private fun release() {

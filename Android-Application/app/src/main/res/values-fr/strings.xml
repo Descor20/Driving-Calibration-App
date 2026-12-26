@@ -83,4 +83,13 @@
     <string name="delete_trip">Supprimer le trajet</string>
     <string name="delete_warning">Ce trajet, sa courbe de vitesse et son replay seront effacés. Impossible de revenir en arrière.</string>
     <string name="delete_confirm">Supprimer</string>
+    <string name="band_smooth">Souple</string>
+    <string name="band_attentive">Attentif</string>
+    <string name="band_harsh">Brusque</string>
+    <string name="result_brakings">Freinages brusques : %1$d</string>
+    <string name="result_accelerations">Accélérations brusques : %1$d</string>
+    <string name="score_method">Score provisoire : 100, moins 10 points par événement brusque et par 10 km, davantage s’il est fort.</string>
+    <string name="from_accelerometer">Freinages et accélérations mesurés avec l’accéléromètre.</string>
+    <string name="from_gps">Accéléromètre non calibré : freinages et accélérations estimés par le GPS, moins précis.</string>
+    <string name="chart_score">Score</string>
 </resources>
