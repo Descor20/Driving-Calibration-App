@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import com.example.calibration_app.analysis.TurnAnalyzer
 import com.example.calibration_app.analysis.Vector3
 import com.example.calibration_app.data.SaveTrip
+import com.example.calibration_app.data.SpeedPointEntity
 import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.sensors.GpsTracker
 import com.example.calibration_app.sensors.MotionSensors
@@ -31,6 +32,7 @@ class RecordingService : Service() {
     private var previous: Location? = null
     private var distance = 0f
     private var maxSpeed = 0f
+    private val speeds = mutableListOf<SpeedPointEntity>()
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -92,6 +94,7 @@ class RecordingService : Service() {
         distance = 0f
         maxSpeed = 0f
         previous = null
+        speeds.clear()
         RecordingState.result = null
         RecordingState.failed = false
         RecordingState.lastFixElapsed = 0L
@@ -113,6 +116,8 @@ class RecordingService : Service() {
         if (location.accuracy > MAX_ACCURACY_M) return
 
         turns.onSpeed(location.speed)
+        speeds.add(SpeedPointEntity(timeMs = RecordingState.lastFixElapsed - RecordingState.startElapsed,
+            speed = location.speed))
         if (location.speed > maxSpeed) maxSpeed = location.speed
 
         val last = previous
@@ -150,7 +155,7 @@ class RecordingService : Service() {
         SaveTrip(this, TripEntity(startTime = System.currentTimeMillis() - duration,
             durationMs = duration, distance = distance, maxSpeed = maxSpeed,
             sharpCorners = measures.sharpCorners, maxLateral = measures.maxLateral,
-            maxTurnRate = measures.maxTurnRate))
+            maxTurnRate = measures.maxTurnRate), speeds.toList())
     }
 
     private fun release() {

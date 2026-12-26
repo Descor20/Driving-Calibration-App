@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import com.example.calibration_app.data.TripEntity
 
 @Composable
-fun StatsScreenPortrait(trips: List<TripEntity>, back: () -> Unit) {
+fun StatsScreenPortrait(trips: List<TripEntity>, open: (Long) -> Unit, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
             StatsHeader(back)
@@ -20,7 +20,7 @@ fun StatsScreenPortrait(trips: List<TripEntity>, back: () -> Unit) {
                 item { TurnRecords(trips) }
                 item { Charts(trips) }
                 item { TripsTitle(trips.size) }
-                items(trips.asReversed(), key = { it.id }) { TripRow(it) }
+                items(trips.asReversed(), key = { it.id }) { TripRow(it, open) }
             }
         }
     }

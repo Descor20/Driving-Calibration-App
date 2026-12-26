@@ -11,7 +11,7 @@ import com.example.calibration_app.data.TripEntity
 
 /* Curves on the left, records and trips on the right */
 @Composable
-fun StatsScreenLandscape(trips: List<TripEntity>, back: () -> Unit) {
+fun StatsScreenLandscape(trips: List<TripEntity>, open: (Long) -> Unit, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
             StatsHeader(back)
@@ -24,7 +24,7 @@ fun StatsScreenLandscape(trips: List<TripEntity>, back: () -> Unit) {
                     item { Records(trips) }
                     item { TurnRecords(trips) }
                     item { TripsTitle(trips.size) }
-                    items(trips.asReversed(), key = { it.id }) { TripRow(it) }
+                    items(trips.asReversed(), key = { it.id }) { TripRow(it, open) }
                 }
             }
         }

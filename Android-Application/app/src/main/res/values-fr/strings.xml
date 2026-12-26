@@ -59,4 +59,11 @@
     <string name="max_turn_rate">Rotation la plus rapide</string>
     <string name="chart_corners">Virages brusques par trajet</string>
     <string name="chart_lateral">Accélération latérale max (m/s²)</string>
+    <string name="trip_title">Trajet</string>
+    <string name="detail_average_speed">Vitesse moyenne : %1$s km/h</string>
+    <string name="detail_top_speed">Vitesse max : %1$s km/h</string>
+    <string name="show_speed">Afficher la courbe de vitesse</string>
+    <string name="hide_speed">Masquer la courbe de vitesse</string>
+    <string name="no_speed_data">Aucune vitesse enregistrée pour ce trajet.</string>
+    <string name="chart_speed">Vitesse pendant le trajet (km/h)</string>
 </resources>

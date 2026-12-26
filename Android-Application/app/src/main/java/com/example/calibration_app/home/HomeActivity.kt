@@ -12,11 +12,13 @@ import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.recording.RecordingContract
 import com.example.calibration_app.settings.SettingsContract
 import com.example.calibration_app.stats.StatsContract
+import com.example.calibration_app.trip.TripContract
 import com.example.calibration_app.ui.theme.CalibrationTheme
 
 class HomeActivity : BaseActivity() {
 
     private val trips = mutableStateOf<List<TripEntity>>(emptyList())
+    private val tripLauncher = registerForActivityResult(TripContract()) { }
     private val statsLauncher = registerForActivityResult(StatsContract()) { }
 
     private val recordingLauncher = registerForActivityResult(RecordingContract()) { }
@@ -39,7 +41,8 @@ class HomeActivity : BaseActivity() {
                     { recordingLauncher.launch(Unit) },
                     { statsLauncher.launch(Unit) },
                     { settingsLauncher.launch(Unit) },
-                    { logout() }
+                    { logout() },
+                    { tripLauncher.launch(it) }
                 )
             }
         }

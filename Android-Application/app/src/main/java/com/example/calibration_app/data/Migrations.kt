@@ -11,3 +11,13 @@ val ADD_TURN_MEASURES = object : Migration(1, 2) {
         db.execSQL("ALTER TABLE trips ADD COLUMN maxTurnRate REAL")
     }
 }
+
+/* Version 3: the speed during the trip */
+val ADD_SPEED_POINTS = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS speed_points (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "tripId INTEGER NOT NULL, timeMs INTEGER NOT NULL, speed REAL NOT NULL)"
+        )
+    }
+}

@@ -5,9 +5,10 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [TripEntity::class], version = 2, exportSchema = false)
+@Database(entities = [TripEntity::class, SpeedPointEntity::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun trips(): TripDao
+    abstract fun speedPoints(): SpeedPointDao
 }
 
 private var database: AppDatabase? = null
@@ -15,6 +16,6 @@ private var database: AppDatabase? = null
 @Synchronized
 fun GetDatabase(context: Context): AppDatabase = database
     ?: Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "trips.db")
-        .addMigrations(ADD_TURN_MEASURES)
+        .addMigrations(ADD_TURN_MEASURES, ADD_SPEED_POINTS)
         .build()
         .also { database = it }

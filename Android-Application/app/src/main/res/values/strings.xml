@@ -60,4 +60,11 @@
     <string name="max_turn_rate">Fastest turn</string>
     <string name="chart_corners">Sharp corners per trip</string>
     <string name="chart_lateral">Max lateral acceleration (m/s²)</string>
+    <string name="trip_title">Trip</string>
+    <string name="detail_average_speed">Average speed: %1$s km/h</string>
+    <string name="detail_top_speed">Top speed: %1$s km/h</string>
+    <string name="show_speed">Show speed graph</string>
+    <string name="hide_speed">Hide speed graph</string>
+    <string name="no_speed_data">No speed was recorded for this trip.</string>
+    <string name="chart_speed">Speed during the trip (km/h)</string>
 </resources>
