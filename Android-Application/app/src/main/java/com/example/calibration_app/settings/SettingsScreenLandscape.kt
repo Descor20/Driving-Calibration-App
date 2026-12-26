@@ -30,6 +30,7 @@ fun SettingsScreenLandscape(language: String, setLanguage: (String) -> Unit, dar
                 SwitchSetting(R.string.notifications, notifications, setNotifications)
                 LanguageSetting(language, setLanguage)
             }
+            ResetButton()
             ContactButton(contact)
         }
     }

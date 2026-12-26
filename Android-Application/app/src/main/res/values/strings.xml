@@ -76,4 +76,9 @@
     <string name="no_replay_data">No movement was recorded for this trip.</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
+    <string name="reset_data">Reset data</string>
+    <string name="reset_warning">All trips, settings and your local account will be erased. This cannot be undone.</string>
+    <string name="reset_confirm">Erase</string>
+    <string name="cancel">Cancel</string>
+    <string name="reset_while_recording">Stop the recording before resetting.</string>
 </resources>

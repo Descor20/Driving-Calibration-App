@@ -75,4 +75,9 @@
     <string name="no_replay_data">Aucun mouvement enregistré pour ce trajet.</string>
     <string name="play">Lecture</string>
     <string name="pause">Pause</string>
+    <string name="reset_data">Réinitialiser les données</string>
+    <string name="reset_warning">Tous les trajets, les réglages et le compte local seront effacés. Impossible de revenir en arrière.</string>
+    <string name="reset_confirm">Effacer</string>
+    <string name="cancel">Annuler</string>
+    <string name="reset_while_recording">Arrête l’enregistrement avant de réinitialiser.</string>
 </resources>

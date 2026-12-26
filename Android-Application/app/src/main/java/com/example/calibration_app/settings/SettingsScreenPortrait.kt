@@ -30,6 +30,7 @@ fun SettingsScreenPortrait(language: String, setLanguage: (String) -> Unit, dark
                 SwitchSetting(R.string.notifications, notifications, setNotifications)
                 LanguageSetting(language, setLanguage)
             }
+            ResetButton()
             ContactButton(contact)
         }
     }
