@@ -13,7 +13,7 @@ import com.example.calibration_app.data.TripEntity
 
 /* Details on the left, speed curve on the right */
 @Composable
-fun TripScreenLandscape(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, back: () -> Unit) {
+fun TripScreenLandscape(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, delete: () -> Unit, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
             TripHeader(back)
@@ -22,6 +22,8 @@ fun TripScreenLandscape(trip: TripEntity?, points: List<SpeedPointEntity>, movem
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                         TripDetails(trip)
+                        Spacer(modifier = Modifier.height(12.dp))
+                        DeleteSection(delete)
                     }
                     Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                         SpeedSection(trip.durationMs, points)

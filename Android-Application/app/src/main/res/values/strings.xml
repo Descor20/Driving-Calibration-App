@@ -81,4 +81,7 @@
     <string name="cancel">Cancel</string>
     <string name="reset_while_recording">Stop the recording before resetting.</string>
     <string name="notifications_off_hint">Recording stops if you leave the app or lock the screen.</string>
+    <string name="delete_trip">Delete trip</string>
+    <string name="delete_warning">This trip, its speed curve and its replay will be erased. This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
 </resources>

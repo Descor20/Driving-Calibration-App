@@ -8,14 +8,14 @@ import com.example.calibration_app.data.SpeedPointEntity
 import com.example.calibration_app.data.TripEntity
 
 @Composable
-fun TripScreen(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, back: () -> Unit) {
+fun TripScreen(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, delete: () -> Unit, back: () -> Unit) {
 
     val configuration = LocalConfiguration.current
     val isPortrait = configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 
     if (isPortrait) {
-        TripScreenPortrait(trip, points, movements, back)
+        TripScreenPortrait(trip, points, movements, delete, back)
     } else {
-        TripScreenLandscape(trip, points, movements, back)
+        TripScreenLandscape(trip, points, movements, delete, back)
     }
 }

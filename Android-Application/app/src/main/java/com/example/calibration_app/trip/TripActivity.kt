@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.mutableStateOf
 import com.example.calibration_app.common.BaseActivity
+import com.example.calibration_app.data.DeleteTrip
 import com.example.calibration_app.data.LoadTrip
 import com.example.calibration_app.data.MotionPointEntity
 import com.example.calibration_app.data.SpeedPointEntity
@@ -21,7 +22,8 @@ class TripActivity : BaseActivity() {
 
         setContent {
             CalibrationTheme {
-                TripScreen(trip.value, points.value, movements.value) { finish() }
+                TripScreen(trip.value, points.value, movements.value,
+                    { delete() }) { finish() }
             }
         }
 
@@ -32,6 +34,12 @@ class TripActivity : BaseActivity() {
                 trip.value = loadedTrip
             }
         }
+    }
+
+    // Back to the list once the trip is gone
+    private fun delete() {
+        val id = trip.value?.id ?: return
+        DeleteTrip(this, id) { runOnUiThread { finish() } }
     }
 
     companion object {

@@ -15,4 +15,7 @@ interface TripDao {
     // Oldest first
     @Query("SELECT * FROM trips ORDER BY startTime")
     fun all(): List<TripEntity>
+
+    @Query("DELETE FROM trips WHERE id = :id")
+    fun delete(id: Long)
 }

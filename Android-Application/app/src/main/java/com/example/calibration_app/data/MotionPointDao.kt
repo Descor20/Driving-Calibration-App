@@ -11,4 +11,7 @@ interface MotionPointDao {
 
     @Query("SELECT * FROM motion_points WHERE tripId = :tripId ORDER BY timeMs")
     fun ofTrip(tripId: Long): List<MotionPointEntity>
+
+    @Query("DELETE FROM motion_points WHERE tripId = :tripId")
+    fun delete(tripId: Long)
 }

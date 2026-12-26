@@ -12,7 +12,7 @@ import com.example.calibration_app.data.SpeedPointEntity
 import com.example.calibration_app.data.TripEntity
 
 @Composable
-fun TripScreenPortrait(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, back: () -> Unit) {
+fun TripScreenPortrait(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, delete: () -> Unit, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)
@@ -24,6 +24,7 @@ fun TripScreenPortrait(trip: TripEntity?, points: List<SpeedPointEntity>, moveme
                 TripDetails(trip)
                 SpeedSection(trip.durationMs, points)
                 ReplaySection(movements)
+                DeleteSection(delete)
             }
         }
     }

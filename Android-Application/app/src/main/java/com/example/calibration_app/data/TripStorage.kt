@@ -30,3 +30,17 @@ fun LoadTrip(context: Context, id: Long,
             database.motionPoints().ofTrip(id))
     }
 }
+
+/* The trip and everything recorded with it */
+fun DeleteTrip(context: Context, id: Long, done: () -> Unit) {
+    val app = context.applicationContext
+    thread {
+        val database = GetDatabase(app)
+        database.runInTransaction {
+            database.speedPoints().delete(id)
+            database.motionPoints().delete(id)
+            database.trips().delete(id)
+        }
+        done()
+    }
+}
