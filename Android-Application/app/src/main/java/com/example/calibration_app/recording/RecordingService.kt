@@ -14,8 +14,10 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.example.calibration_app.analysis.SpeedChange
 import com.example.calibration_app.analysis.TurnAnalyzer
 import com.example.calibration_app.analysis.Vector3
+import com.example.calibration_app.data.MotionPointEntity
 import com.example.calibration_app.data.SaveTrip
 import com.example.calibration_app.data.SpeedPointEntity
 import com.example.calibration_app.data.TripEntity
@@ -27,6 +29,8 @@ class RecordingService : Service() {
 
     private var motion: MotionSensors? = null
     private var turns = TurnAnalyzer()
+    private var speedChange = SpeedChange()
+    private val movements = mutableListOf<MotionPointEntity>()
     private var gps: GpsTracker? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var previous: Location? = null
@@ -73,10 +77,14 @@ class RecordingService : Service() {
                 .apply { acquire(MAX_DURATION_MS) }
 
             turns = TurnAnalyzer()
+            speedChange = SpeedChange()
             val sensors = MotionSensors(
                 this,
                 { values, time -> turns.onAcceleration(Vector3(values[0], values[1], values[2]), time) },
-                { values, time -> turns.onRotation(Vector3(values[0], values[1], values[2]), time) }
+                { values, time ->
+                    turns.onRotation(Vector3(values[0], values[1], values[2]), time)
+                    keepMovement()
+                }
             )
             val tracker = GpsTracker(this) { onFix(it) }
             motion = sensors
@@ -95,6 +103,8 @@ class RecordingService : Service() {
         maxSpeed = 0f
         previous = null
         speeds.clear()
+        movements.clear()
+        RecordingState.movement = null
         RecordingState.result = null
         RecordingState.failed = false
         RecordingState.lastFixElapsed = 0L
@@ -116,6 +126,7 @@ class RecordingService : Service() {
         if (location.accuracy > MAX_ACCURACY_M) return
 
         turns.onSpeed(location.speed)
+        speedChange.onSpeed(location.speed, RecordingState.lastFixElapsed)
         speeds.add(SpeedPointEntity(timeMs = RecordingState.lastFixElapsed - RecordingState.startElapsed,
             speed = location.speed))
         if (location.speed > maxSpeed) maxSpeed = location.speed
@@ -126,6 +137,20 @@ class RecordingService : Service() {
             distance += last.distanceTo(location)
         }
         previous = location
+    }
+
+    // Five points per second, once the trip has started
+    private fun keepMovement() {
+        if (RecordingState.startElapsed == 0L) return
+        val now = SystemClock.elapsedRealtime()
+        val time = now - RecordingState.startElapsed
+        val last = movements.lastOrNull()
+        if (last != null && time - last.timeMs < MOVEMENT_PERIOD_MS) return
+
+        val point = MotionPointEntity(timeMs = time, lateral = turns.lateral,
+            longitudinal = speedChange.at(now))
+        movements.add(point)
+        RecordingState.movement = point
     }
 
     private fun fail() {
@@ -155,7 +180,7 @@ class RecordingService : Service() {
         SaveTrip(this, TripEntity(startTime = System.currentTimeMillis() - duration,
             durationMs = duration, distance = distance, maxSpeed = maxSpeed,
             sharpCorners = measures.sharpCorners, maxLateral = measures.maxLateral,
-            maxTurnRate = measures.maxTurnRate), speeds.toList())
+            maxTurnRate = measures.maxTurnRate), speeds.toList(), movements.toList())
     }
 
     private fun release() {
@@ -170,6 +195,7 @@ class RecordingService : Service() {
         private const val ACTION_STOP = "stop"
         private const val ACTION_SHOW = "show"
         private const val NOTIFICATION_ID = 1
+        private const val MOVEMENT_PERIOD_MS = 200L
         private const val MAX_ACCURACY_M = 30f
         private const val MAX_DURATION_MS = 6 * 60 * 60 * 1000L
 

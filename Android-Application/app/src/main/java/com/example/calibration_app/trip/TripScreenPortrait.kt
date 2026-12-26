@@ -7,11 +7,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.calibration_app.data.MotionPointEntity
 import com.example.calibration_app.data.SpeedPointEntity
 import com.example.calibration_app.data.TripEntity
 
 @Composable
-fun TripScreenPortrait(trip: TripEntity?, points: List<SpeedPointEntity>, back: () -> Unit) {
+fun TripScreenPortrait(trip: TripEntity?, points: List<SpeedPointEntity>, movements: List<MotionPointEntity>, back: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)
@@ -22,6 +23,7 @@ fun TripScreenPortrait(trip: TripEntity?, points: List<SpeedPointEntity>, back: 
             if (trip != null) {
                 TripDetails(trip)
                 SpeedSection(trip.durationMs, points)
+                ReplaySection(movements)
             }
         }
     }

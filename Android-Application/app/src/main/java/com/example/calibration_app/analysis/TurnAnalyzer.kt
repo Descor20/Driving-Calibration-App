@@ -22,6 +22,10 @@ class TurnAnalyzer {
     private var maxLateral = 0f
     private var maxTurnRate = 0f
 
+    /* Lateral acceleration now, in m/s²: positive in a right turn */
+    var lateral = 0f
+        private set
+
     fun onSpeed(metersPerSecond: Float) {
         speed = metersPerSecond
         speedAge = 0f
@@ -42,6 +46,7 @@ class TurnAnalyzer {
         if (rotation.norm() > HANDLING_RATE) {
             handled = SETTLE_SECONDS
             turnRate = 0f
+            lateral = 0f
             vertical.reset()
             return
         }
@@ -57,10 +62,12 @@ class TurnAnalyzer {
 
         // Without a recent speed, a rotation says nothing about the driving
         val current = if (speedAge <= MAX_SPEED_AGE) speed else 0f
-        val lateral = abs(turnRate) * current
-        corners.add(lateral, seconds)
+        // A positive rotation around the sky is a left turn
+        lateral = -turnRate * current
+        val strength = abs(lateral)
+        corners.add(strength, seconds)
 
-        if (lateral > maxLateral) maxLateral = lateral
+        if (strength > maxLateral) maxLateral = strength
         if (current >= MIN_SPEED && abs(turnRate) > maxTurnRate) maxTurnRate = abs(turnRate)
     }
 

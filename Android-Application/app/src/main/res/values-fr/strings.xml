@@ -66,4 +66,13 @@
     <string name="hide_speed">Masquer la courbe de vitesse</string>
     <string name="no_speed_data">Aucune vitesse enregistrée pour ce trajet.</string>
     <string name="chart_speed">Vitesse pendant le trajet (km/h)</string>
+    <string name="dial_left">Gauche</string>
+    <string name="dial_right">Droite</string>
+    <string name="dial_braking">Freinage</string>
+    <string name="dial_accelerating">Accélération</string>
+    <string name="show_replay">Revoir les mouvements</string>
+    <string name="hide_replay">Masquer les mouvements</string>
+    <string name="no_replay_data">Aucun mouvement enregistré pour ce trajet.</string>
+    <string name="play">Lecture</string>
+    <string name="pause">Pause</string>
 </resources>

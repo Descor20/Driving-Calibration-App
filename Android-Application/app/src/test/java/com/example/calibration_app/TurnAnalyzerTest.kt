@@ -1,5 +1,6 @@
 package com.example.calibration_app
 
+import com.example.calibration_app.analysis.SpeedChange
 import com.example.calibration_app.analysis.TurnAnalyzer
 import com.example.calibration_app.analysis.TurnMeasures
 import com.example.calibration_app.analysis.Vector3
@@ -67,5 +68,23 @@ class TurnAnalyzerTest {
         drive(5f, null, 0f)                  // GPS lost
         drive(3f, null, 0.6f)
         assertEquals(0, measures().sharpCorners)
+    }
+
+    @Test
+    fun rightTurnIsPositive() {
+        drive(5f, 10f, 0f)
+        drive(3f, 10f, -0.3f)                // clockwise seen from the sky
+        assertEquals(3f, analyzer.lateral, 0.1f)
+    }
+
+    @Test
+    fun speedChangeGivesBrakingAndAcceleration() {
+        val change = SpeedChange()
+        change.onSpeed(10f, 1000L)
+        change.onSpeed(12f, 2000L)
+        assertEquals(2f, change.at(2500L), 0.01f)
+        change.onSpeed(8f, 3000L)
+        assertEquals(-4f, change.at(3000L), 0.01f)
+        assertEquals(0f, change.at(9000L), 0.01f)      // GPS lost
     }
 }

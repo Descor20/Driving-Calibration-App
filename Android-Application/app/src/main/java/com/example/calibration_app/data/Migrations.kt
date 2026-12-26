@@ -21,3 +21,13 @@ val ADD_SPEED_POINTS = object : Migration(2, 3) {
         )
     }
 }
+
+/* Version 4: the movements during the trip */
+val ADD_MOTION_POINTS = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS motion_points (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "tripId INTEGER NOT NULL, timeMs INTEGER NOT NULL, lateral REAL NOT NULL, longitudinal REAL NOT NULL)"
+        )
+    }
+}
