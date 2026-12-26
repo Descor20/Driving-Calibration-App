@@ -27,7 +27,8 @@ fun SettingsScreenLandscape(language: String, setLanguage: (String) -> Unit, dar
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 SwitchSetting(R.string.dark_mode, dark, setDark)
-                SwitchSetting(R.string.notifications, notifications, setNotifications)
+                SwitchSetting(R.string.notifications, notifications, setNotifications,
+                    if (notifications) null else R.string.notifications_off_hint)
                 LanguageSetting(language, setLanguage)
             }
             ResetButton()

@@ -19,7 +19,7 @@ fun SetLanguage(context: Context, language: String) {
     Prefs(context).edit().putString("language", language).apply();
 }
 
-/* Only saved for now, nothing sends notifications yet */
+/* On by default. Off: no notification while recording, but the app must stay open. */
 fun GetNotifications(context: Context): Boolean = Prefs(context).getBoolean("notifications", true)
 
 fun SetNotifications(context: Context, enabled: Boolean) {

@@ -80,4 +80,5 @@
     <string name="reset_confirm">Effacer</string>
     <string name="cancel">Annuler</string>
     <string name="reset_while_recording">Arrête l’enregistrement avant de réinitialiser.</string>
+    <string name="notifications_off_hint">L’enregistrement s’arrête si tu quittes l’application ou verrouilles l’écran.</string>
 </resources>

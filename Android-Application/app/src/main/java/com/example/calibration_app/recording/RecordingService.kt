@@ -23,8 +23,12 @@ import com.example.calibration_app.data.SpeedPointEntity
 import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.sensors.GpsTracker
 import com.example.calibration_app.sensors.MotionSensors
+import com.example.calibration_app.settings.GetNotifications
 
-/* Foreground service: keeps recording with the screen off */
+/*
+ * With notifications: foreground service, keeps recording with the screen off.
+ * Without: plain service, Android only lets it run while the app is open.
+ */
 class RecordingService : Service() {
 
     private var motion: MotionSensors? = null
@@ -34,6 +38,7 @@ class RecordingService : Service() {
     private var gps: GpsTracker? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var previous: Location? = null
+    private var notify = true      // the setting, read when the recording starts
     private var distance = 0f
     private var maxSpeed = 0f
     private val speeds = mutableListOf<SpeedPointEntity>()
@@ -51,6 +56,8 @@ class RecordingService : Service() {
     }
 
     override fun onDestroy() {
+        // Stopped by Android and not by the Stop button: keep what was recorded
+        if (RecordingState.running && RecordingState.startElapsed != 0L) save()
         release()
         RecordingState.running = false
         super.onDestroy()
@@ -58,6 +65,7 @@ class RecordingService : Service() {
 
     // Posts the notification again: swiped away, or the clock has just started
     private fun showAgain() {
+        if (!notify) return
         getSystemService(NotificationManager::class.java)
             .notify(NOTIFICATION_ID, RecordingNotification(this, dismissedIntent()))
     }
@@ -69,8 +77,11 @@ class RecordingService : Service() {
 
     private fun begin() {
         try {
-            val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
-            ServiceCompat.startForeground(this, NOTIFICATION_ID, RecordingNotification(this, dismissedIntent()), type)
+            notify = GetNotifications(this)
+            if (notify) {
+                val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
+                ServiceCompat.startForeground(this, NOTIFICATION_ID, RecordingNotification(this, dismissedIntent()), type)
+            }
 
             val power = getSystemService(Context.POWER_SERVICE) as PowerManager
             wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "calibration_app:recording")
@@ -200,8 +211,10 @@ class RecordingService : Service() {
         private const val MAX_DURATION_MS = 6 * 60 * 60 * 1000L
 
         fun start(context: Context) {
-            ContextCompat.startForegroundService(context,
-                Intent(context, RecordingService::class.java).setAction(ACTION_START))
+            val intent = Intent(context, RecordingService::class.java).setAction(ACTION_START)
+            // A foreground service is obliged to show a notification
+            if (GetNotifications(context)) ContextCompat.startForegroundService(context, intent)
+            else context.startService(intent)
         }
 
         fun stop(context: Context) {

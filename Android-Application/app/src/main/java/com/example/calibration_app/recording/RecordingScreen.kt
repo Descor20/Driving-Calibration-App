@@ -10,6 +10,8 @@ fun RecordingScreen(problem: Problem?, start: () -> Unit, stop: () -> Unit, fix:
     val configuration = LocalConfiguration.current
     val isPortrait = configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 
+    KeepScreenOn()
+
     if (isPortrait) {
         RecordingScreenPortrait(problem, start, stop, fix, back)
     } else {
