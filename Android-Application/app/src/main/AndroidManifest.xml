@@ -47,6 +47,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity android:name=".stats.StatsActivity" android:exported="false" />
+        <activity android:name=".trip.TripActivity" android:exported="false" />
 
         <service
             android:name=".recording.RecordingService"

@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun HomeScreenLandscape(summary: HomeSummary, memberSince: Long, record: () -> Unit, stats: () -> Unit, settings: () -> Unit, logout: () -> Unit) {
+fun HomeScreenLandscape(summary: HomeSummary, memberSince: Long, record: () -> Unit, stats: () -> Unit, settings: () -> Unit, logout: () -> Unit, open: (Long) -> Unit) {
     HomeBackground {
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 8.dp),
@@ -26,7 +26,7 @@ fun HomeScreenLandscape(summary: HomeSummary, memberSince: Long, record: () -> U
                     HomeHeader(memberSince, settings, logout)
                     HeadlineFigures(summary)
                     TripCount(summary.tripCount)
-                    RecentTrips(summary.recent)
+                    RecentTrips(summary.recent, open)
                 }
                 Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     TileGrid(summary, record)

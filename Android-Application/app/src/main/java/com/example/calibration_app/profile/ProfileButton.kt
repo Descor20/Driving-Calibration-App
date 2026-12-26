@@ -9,12 +9,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.calibration_app.R
+import com.example.calibration_app.reset.ResetDialog
 import com.example.calibration_app.ui.components.RoundButton
 
 /* Round avatar which opens the account menu */
 @Composable
 fun ProfileButton(memberSince: Long, settings: () -> Unit, logout: () -> Unit) {
     var open by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf(false) }
 
     Box {
         RoundButton({ open = true }) {
@@ -29,7 +31,9 @@ fun ProfileButton(memberSince: Long, settings: () -> Unit, logout: () -> Unit) {
             memberSince,
             { open = false },
             { open = false; settings() },
+            { open = false; asking = true },
             { open = false; logout() }
         )
+        if (asking) ResetDialog { asking = false }
     }
 }

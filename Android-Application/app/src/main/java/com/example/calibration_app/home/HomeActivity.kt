@@ -12,11 +12,13 @@ import com.example.calibration_app.data.TripEntity
 import com.example.calibration_app.recording.RecordingContract
 import com.example.calibration_app.settings.SettingsContract
 import com.example.calibration_app.stats.StatsContract
+import com.example.calibration_app.trip.TripContract
 import com.example.calibration_app.ui.theme.CalibrationTheme
 
 class HomeActivity : BaseActivity() {
 
     private val trips = mutableStateOf<List<TripEntity>>(emptyList())
+    private val tripLauncher = registerForActivityResult(TripContract()) { }
     private val statsLauncher = registerForActivityResult(StatsContract()) { }
 
     private val recordingLauncher = registerForActivityResult(RecordingContract()) { }
@@ -32,13 +34,18 @@ class HomeActivity : BaseActivity() {
                     HomeSummary(
                         tripCount = trips.value.size,
                         recent = trips.value.takeLast(3).reversed(),
-                        totalKm = trips.value.sumOf { it.distance.toDouble() } / 1000.0
+                        totalKm = trips.value.sumOf { it.distance.toDouble() } / 1000.0,
+                        lastScore = trips.value.lastOrNull { it.score != null }?.score,
+                        braking = trips.value.sumOf { it.brakings ?: 0 },
+                        acceleration = trips.value.sumOf { it.accelerations ?: 0 },
+                        cornering = trips.value.sumOf { it.sharpCorners ?: 0 }
                     ),
                     memberSince,
                     { recordingLauncher.launch(Unit) },
                     { statsLauncher.launch(Unit) },
                     { settingsLauncher.launch(Unit) },
-                    { logout() }
+                    { logout() },
+                    { tripLauncher.launch(it) }
                 )
             }
         }

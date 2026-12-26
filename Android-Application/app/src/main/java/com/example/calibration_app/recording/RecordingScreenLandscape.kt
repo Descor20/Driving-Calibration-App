@@ -26,6 +26,7 @@ fun RecordingScreenLandscape(problem: Problem?, start: () -> Unit, stop: () -> U
                 ) {
                     Timer()
                     StatusMessage(problem, fix)
+                    LiveDial()
                     ResultSummary()
                 }
                 RecordingButton(start, stop, Modifier.weight(1f).padding(16.dp))
