@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calibration_app.R
 import com.example.calibration_app.data.TripEntity
-import com.example.calibration_app.stats.TripRow
+import com.example.calibration_app.stats.TripScroller
 
 /* The three last trips */
 @Composable
@@ -19,8 +19,6 @@ fun RecentTrips(trips: List<TripEntity>, open: (Long) -> Unit) {
         if (trips.isEmpty()) {
             Text(text = stringResource(R.string.no_trip))
         }
-        for (trip in trips) {
-            TripRow(trip, open)
-        }
+        TripScroller(trips, open)
     }
 }

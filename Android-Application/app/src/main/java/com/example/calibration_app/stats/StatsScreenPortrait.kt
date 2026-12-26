@@ -2,7 +2,6 @@ package com.example.calibration_app.stats
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,7 +19,7 @@ fun StatsScreenPortrait(trips: List<TripEntity>, open: (Long) -> Unit, back: () 
                 item { TurnRecords(trips) }
                 item { Charts(trips) }
                 item { TripsTitle(trips.size) }
-                items(trips.asReversed(), key = { it.id }) { TripRow(it, open) }
+                item { TripScroller(trips.asReversed(), open) }
             }
         }
     }

@@ -1,6 +1,5 @@
 <resources>
     <string name="hello">Bonjour,</string>
-    <string name="home_title">vos trajets</string>
     <string name="home_subtitle">Conduisez en douceur, suivez votre score.</string>
     <string name="last_score">Dernier score</string>
     <string name="total_distance">Distance totale</string>

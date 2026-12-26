@@ -19,12 +19,12 @@ import java.util.Date
 
 /* Date, duration, distance and sharp corners of one trip */
 @Composable
-fun TripRow(trip: TripEntity, open: (Long) -> Unit) {
+fun TripRow(trip: TripEntity, open: (Long) -> Unit, modifier: Modifier = Modifier) {
     val locale = LocalContext.current.resources.configuration.locales[0]
     val date = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
         .format(Date(trip.startTime))
 
-    Card(onClick = { open(trip.id) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+    Card(onClick = { open(trip.id) }, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = date, fontWeight = FontWeight.Bold)
             Text(text = FormatDuration(trip.durationMs) + "  ·  " + FormatNumber(Kilometers(trip.distance)) + " km")

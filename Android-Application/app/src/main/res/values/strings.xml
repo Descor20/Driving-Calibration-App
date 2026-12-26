@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">Driving Calibration App</string>
     <string name="hello">Hello,</string>
-    <string name="home_title">your trips</string>
     <string name="home_subtitle">Drive smoothly, check your score.</string>
     <string name="last_score">Last score</string>
     <string name="total_distance">Total distance</string>

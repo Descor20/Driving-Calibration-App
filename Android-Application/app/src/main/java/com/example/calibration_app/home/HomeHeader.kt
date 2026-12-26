@@ -24,7 +24,6 @@ fun HomeHeader(memberSince: Long, settings: () -> Unit, logout: () -> Unit) {
             ProfileButton(memberSince, settings, logout)
         }
         Text(text = stringResource(R.string.hello), fontSize = 32.sp, fontWeight = FontWeight.Light)
-        Text(text = stringResource(R.string.home_title), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
         Text(text = stringResource(R.string.home_subtitle), fontSize = 18.sp)
     }
 }
