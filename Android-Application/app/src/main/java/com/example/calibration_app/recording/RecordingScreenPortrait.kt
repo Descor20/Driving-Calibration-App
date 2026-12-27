@@ -21,6 +21,7 @@ fun RecordingScreenPortrait(problem: Problem?, start: () -> Unit, stop: () -> Un
             Spacer(modifier = Modifier.weight(1f))
             Timer()
             StatusMessage(problem, fix)
+            LiveDial()
             ResultSummary()
             Spacer(modifier = Modifier.weight(1f))
             RecordingButton(start, stop, Modifier.fillMaxWidth())

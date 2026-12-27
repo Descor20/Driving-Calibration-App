@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.example.calibration_app.settings.GetNotifications
 
 /* What prevents the recording */
 enum class Problem { LOCATION_DENIED, LOCATION_APPROXIMATE, GPS_OFF }
@@ -33,7 +34,8 @@ fun MissingPermissions(context: Context): Array<String> {
         res += Manifest.permission.ACCESS_FINE_LOCATION
         res += Manifest.permission.ACCESS_COARSE_LOCATION
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    if (GetNotifications(context)
+        && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         && !Granted(context, Manifest.permission.POST_NOTIFICATIONS)) {
         res += Manifest.permission.POST_NOTIFICATIONS
     }

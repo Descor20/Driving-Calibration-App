@@ -6,14 +6,14 @@ import androidx.compose.ui.platform.LocalConfiguration
 import com.example.calibration_app.data.TripEntity
 
 @Composable
-fun StatsScreen(trips: List<TripEntity>, back: () -> Unit) {
+fun StatsScreen(trips: List<TripEntity>, open: (Long) -> Unit, back: () -> Unit) {
 
     val configuration = LocalConfiguration.current
     val isPortrait = configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 
     if (isPortrait) {
-        StatsScreenPortrait(trips, back)
+        StatsScreenPortrait(trips, open, back)
     } else {
-        StatsScreenLandscape(trips, back)
+        StatsScreenLandscape(trips, open, back)
     }
 }
